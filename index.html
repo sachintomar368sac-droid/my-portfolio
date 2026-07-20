@@ -22,7 +22,8 @@
           content="index, follow">
 
     <link rel="canonical"
-          href="https://yourwebsite.com/">
+      href="https://sachintomar368sac-droid.github.io/my-portfolio/">
+<link rel="stylesheet" href="style.css">
 
 </head>
 
@@ -56,22 +57,21 @@ Skip to Main Content
 
 </header>
 
-<main id="main-content">
+<main>
 
-<section aria-labelledby="welcome">
+<section>
 
-<h2 id="welcome">Welcome</h2>
+<h2>Welcome</h2>
 
 <p>
-Welcome to my professional portfolio website.
-Explore my projects, skills and contact information.
+Hi, I'm <strong>Sachin Tomar</strong>, a Java Full Stack Developer passionate about building modern web applications.
 </p>
 
 </section>
 
-<section aria-labelledby="skills">
+<aside>
 
-<h2 id="skills">Skills</h2>
+<h2>Skills</h2>
 
 <ul>
 
@@ -87,9 +87,11 @@ Explore my projects, skills and contact information.
 
 <li>JavaScript</li>
 
+<li>Git & GitHub</li>
+
 </ul>
 
-</section>
+</aside>
 
 </main>
 
@@ -98,7 +100,15 @@ Explore my projects, skills and contact information.
 <p>&copy; 2026 Sachin Tomar</p>
 
 </footer>
+<button class="theme-btn" onclick="toggleTheme()">
+    🌙
+</button>
 
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+</script>
 </body>
 
 </html>

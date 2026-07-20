@@ -1,129 +1,317 @@
-{
-margin:0;
-padding:0;
-box-sizing:border-box;
+/* ===========================
+   CSS VARIABLES
+=========================== */
+
+:root{
+    --primary:#2563eb;
+    --secondary:#0f172a;
+    --background:#ffffff;
+    --surface:#f8fafc;
+    --text:#1f2937;
+    --card:#ffffff;
+    --shadow:0 5px 15px rgba(0,0,0,.1);
+    --radius:12px;
+}
+
+body.dark{
+    --background:#0f172a;
+    --surface:#1e293b;
+    --text:#f8fafc;
+    --card:#334155;
+}
+
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
 }
 
 body{
 
-font-family:Arial,sans-serif;
-
-line-height:1.6;
-
-background:#ffffff;
-
-color:#222;
-
+    font-family:Arial,sans-serif;
+    background:var(--background);
+    color:var(--text);
+    transition:.3s;
 }
+
+/* ===========================
+   HEADER
+=========================== */
 
 header{
 
-background:#004080;
+    background:var(--primary);
+    color:white;
+    padding:20px;
+}
 
-color:white;
+nav{
 
-padding:20px;
-
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
 }
 
 nav ul{
 
-display:flex;
-
-gap:20px;
-
-list-style:none;
-
+    display:flex;
+    gap:20px;
+    list-style:none;
 }
 
 nav a{
 
-color:white;
-
-text-decoration:none;
-
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
 }
 
-nav a:focus,
-button:focus,
-input:focus,
-textarea:focus{
+nav a:hover{
 
-outline:3px solid orange;
-
-outline-offset:2px;
-
+    color:yellow;
 }
+
+/* ===========================
+   MAIN GRID
+=========================== */
 
 main{
 
-padding:20px;
+    display:grid;
 
+    grid-template-columns:2fr 1fr;
+
+    gap:30px;
+
+    padding:40px;
 }
+
+/* ===========================
+   SECTION
+=========================== */
 
 section{
 
-margin-bottom:40px;
+    background:var(--card);
 
+    padding:25px;
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:20px;
 }
 
-.skip-link{
+article{
 
-position:absolute;
-
-left:-999px;
-
+    margin-top:15px;
 }
 
-.skip-link:focus{
+aside{
 
-left:10px;
+    background:var(--surface);
 
-top:10px;
+    padding:25px;
 
-background:black;
+    border-radius:var(--radius);
 
-color:white;
-
-padding:10px;
-
-z-index:1000;
-
+    box-shadow:var(--shadow);
 }
+
+/* ===========================
+   PROJECT CARDS
+=========================== */
+
+.projects{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+}
+
+.card{
+
+    background:var(--card);
+
+    padding:20px;
+
+    border-radius:10px;
+
+    transition:.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+/* ===========================
+   FORM
+=========================== */
 
 form{
 
-max-width:600px;
+    display:flex;
 
+    flex-direction:column;
+
+    gap:15px;
 }
 
 input,
 textarea{
 
-width:100%;
+    padding:12px;
 
-padding:10px;
+    border:1px solid #ccc;
 
-margin:10px 0;
+    border-radius:8px;
 
+    width:100%;
 }
 
 button{
 
-padding:10px 20px;
+    background:var(--primary);
 
-cursor:pointer;
+    color:white;
 
+    border:none;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    cursor:pointer;
 }
+
+button:hover{
+
+    opacity:.9;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
 
 footer{
 
-background:#333;
+    background:var(--secondary);
 
-color:white;
+    color:white;
 
-text-align:center;
+    text-align:center;
+
+    padding:20px;
+
+    margin-top:30px;
+}
+
+/* ===========================
+   DARK MODE BUTTON
+=========================== */
+
+.theme-btn{
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    padding:12px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:var(--primary);
+
+    color:white;
+
+    cursor:pointer;
+
+    box-shadow:var(--shadow);
+}
+
+/* ===========================
+   MOBILE FIRST
+=========================== */
+
+@media(max-width:768px){
+
+main{
+
+grid-template-columns:1fr;
 
 padding:20px;
+}
 
+nav{
+
+flex-direction:column;
+
+gap:15px;
+}
+
+nav ul{
+
+flex-direction:column;
+
+align-items:center;
+}
+
+.projects{
+
+grid-template-columns:1fr;
+}
+
+}
+
+/* ===========================
+   TABLET
+=========================== */
+
+@media(min-width:769px) and (max-width:1024px){
+
+main{
+
+grid-template-columns:1fr;
+}
+
+.projects{
+
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+/* ===========================
+   DESKTOP
+=========================== */
+
+@media(min-width:1025px){
+
+.projects{
+
+grid-template-columns:repeat(3,1fr);
+}
+
+}
+body{
+    background:blue !important;
 }
